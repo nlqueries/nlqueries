@@ -1,1 +1,1 @@
-{"kid": "rates-2026-10-29", "sig": "5QE3HPmDJaEPEHBtadgQGVEe2rG6Tzj5Aj1Me_ziHoWyOl9wB0BY2PqpQlpngS6HGO75n6Z2HcGsZusKCSS_DQ"}
+{"kid": "rates-2026-10-29", "sig": "oHxbgPwM00dpjEmeaftEYWX2uvRYqQrUjnr8nB7mSZqE4iI4VbsDoBRKh5iS7cqwNeI_c11lwg8J5NDk-buKAg"}
