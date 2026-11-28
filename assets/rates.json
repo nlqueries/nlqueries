@@ -1,7 +1,7 @@
 {
  "format": "nlq-rates-v1",
- "effective_from": "2026-11-26",
- "published": "2026-11-26",
+ "effective_from": "2026-11-28",
+ "published": "2026-11-28",
  "models": {
   "abliteration/abliterated-model": {
    "cache_read_input_token_cost": 1e-07,
@@ -9038,6 +9038,12 @@
    "input_cost_per_token": 2.49998e-06,
    "output_cost_per_token": 1.249997e-05
   },
+  "databricks/databricks-gemini-nano-banana-2-1": {
+   "cache_creation_input_token_cost": 1.87502e-06,
+   "cache_read_input_token_cost": 1.8753e-07,
+   "input_cost_per_token": 1.87502e-06,
+   "output_cost_per_token": 9.37503e-06
+  },
   "databricks/databricks-gemma-3-12b": {
    "cache_creation_input_token_cost": 1.5001e-07,
    "cache_read_input_token_cost": 1.5001e-07,
@@ -9284,6 +9290,12 @@
    "input_cost_per_token": 1.99997e-06,
    "output_cost_per_token": 9.99999e-06
   },
+  "databricks/databricks-kimi-k3-1-pro-fast": {
+   "cache_creation_input_token_cost": 1.99997e-06,
+   "cache_read_input_token_cost": 1.9999e-07,
+   "input_cost_per_token": 1.99997e-06,
+   "output_cost_per_token": 9.99999e-06
+  },
   "databricks/databricks-llama-4-maverick": {
    "cache_creation_input_token_cost": 5.0001e-07,
    "cache_read_input_token_cost": 5.0001e-07,
@@ -9349,6 +9361,12 @@
    "cache_read_input_token_cost": 9.373e-08,
    "input_cost_per_token": 1.87502e-06,
    "output_cost_per_token": 9.37503e-06
+  },
+  "databricks/system.ai.gemini-4-neon": {
+   "cache_creation_input_token_cost": 3e-06,
+   "cache_read_input_token_cost": 1.5e-07,
+   "input_cost_per_token": 3e-06,
+   "output_cost_per_token": 1.5e-05
   },
   "databricks/system.ai.gpt-6-2-astra": {
    "cache_creation_input_token_cost": 9.99999e-06,
