@@ -13,6 +13,26 @@ FROM python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f279567
 # No system packages are added to the base image. Nothing at runtime needs
 # curl: the healthcheck below is Python, which the image already carries, and
 # an HTTP client left in a server image is only something else to patch.
+#
+# Packages the base already has are upgraded when Debian has published a
+# security release the newest base digest does not carry yet. Each is named
+# with its exact version, so a rebuild installs the same bytes the way the
+# digest and the lock do; --only-upgrade means apt adds nothing: a name the
+# base does not have is skipped. The build fails if Debian replaces one of
+# these versions with a newer security release (the old one leaves the
+# archive), or once a base carrying a newer one is taken (apt does not
+# downgrade). Either way, read the image scan and update or drop the list;
+# drop the whole step once the base carries every fix. Currently: zlib1g (CVE-2026-85091), libzstd1
+# (CVE-2026-124851) and the four PAM packages (CVE-2025-6020).
+RUN apt-get update \
+ && apt-get install --yes --no-install-recommends --only-upgrade \
+      zlib1g=1:1.2.13.dfsg-1+deb12u1 \
+      libzstd1=1.5.4+dfsg2-5+deb12u1 \
+      libpam0g=1.5.2-6+deb12u3 \
+      libpam-runtime=1.5.2-6+deb12u3 \
+      libpam-modules=1.5.2-6+deb12u3 \
+      libpam-modules-bin=1.5.2-6+deb12u3 \
+ && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 

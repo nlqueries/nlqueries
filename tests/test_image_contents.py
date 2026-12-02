@@ -2,7 +2,9 @@
 
 The Dockerfile adds nothing over the base image: the healthcheck is Python,
 which the base already has, so an HTTP client such as `curl` would be one more
-package to patch for nothing. The compose file and the docs name a released
+package to patch for nothing. Its one apt step only upgrades packages the
+base already has, to exact versions, while no base digest carries a Debian
+security release yet. The compose file and the docs name a released
 version of the image rather than `:latest`, so `docker compose up` starts the
 release they were written for.
 """
@@ -37,8 +39,29 @@ def test_no_instruction_installs_or_runs_curl() -> None:
     assert not [i for i in _instructions() if re.search(r"\bcurl\b", i)]
 
 
-def test_no_system_packages_are_installed_over_the_base() -> None:
-    assert not [i for i in _instructions() if re.search(r"\b(apt-get|apt|apk)\b", i)]
+def _apt_steps() -> list[str]:
+    return [i for i in _instructions() if re.search(r"\b(apt-get|apt|apk|dpkg)\b", i)]
+
+
+def test_the_only_apt_step_upgrades_and_adds_nothing() -> None:
+    """--only-upgrade skips a name the base does not have, so no package is added."""
+    (step,) = _apt_steps()
+    commands = [c.strip() for c in step.removeprefix("RUN ").split("&&")]
+    assert commands[0] == "apt-get update"
+    assert commands[-1] == "rm -rf /var/lib/apt/lists/*"
+    (install,) = commands[1:-1]
+    upgrade = "apt-get install --yes --no-install-recommends --only-upgrade "
+    assert install.startswith(upgrade), install
+
+
+def test_every_upgraded_package_names_its_exact_version() -> None:
+    """A bare name would take whatever Debian publishes on the day of the build."""
+    (step,) = _apt_steps()
+    (install,) = [c for c in step.split("&&") if "apt-get install" in c]
+    packages = [w for w in install.split() if not w.startswith("-")][2:]
+    assert packages
+    pinned = re.compile(r"[a-z0-9][a-z0-9.+-]+=[0-9][A-Za-z0-9.+:~-]*")
+    assert all(pinned.fullmatch(p) for p in packages), packages
 
 
 def test_pip_is_removed_after_its_last_use() -> None:
