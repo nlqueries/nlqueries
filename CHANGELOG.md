@@ -330,7 +330,10 @@ All notable changes to `nlqueries-core` are documented here. Format loosely foll
   `1.5.2-6+deb12u3` (CVE-2025-6020, a directory traversal), all reported
   against the image. No `python:3.11-slim-bookworm` digest carries them yet,
   so the `Dockerfile` installs these exact versions over the base's and adds
-  no package of its own. The step goes when a base that carries them is
+  no package of its own. It takes them from a fixed snapshot of
+  bookworm-security on snapshot.debian.org rather than the live archive,
+  which drops a version when Debian publishes the next one and would then
+  fail the image build. The step goes when a base that carries them is
   taken.
 
 ### Fixed

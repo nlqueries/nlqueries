@@ -18,21 +18,33 @@ FROM python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f279567
 # security release the newest base digest does not carry yet. Each is named
 # with its exact version, so a rebuild installs the same bytes the way the
 # digest and the lock do; --only-upgrade means apt adds nothing: a name the
-# base does not have is skipped. The build fails if Debian replaces one of
-# these versions with a newer security release (the old one leaves the
-# archive), or once a base carrying a newer one is taken (apt does not
-# downgrade). Either way, read the image scan and update or drop the list;
-# drop the whole step once the base carries every fix. Currently: zlib1g (CVE-2026-85091), libzstd1
-# (CVE-2026-124851) and the four PAM packages (CVE-2025-6020).
-RUN apt-get update \
- && apt-get install --yes --no-install-recommends --only-upgrade \
+# base does not have is skipped.
+#
+# They come from snapshot.debian.org's copy of bookworm-security at a fixed
+# time, and from nowhere else: the live archive keeps only the newest
+# security release of a package, so a pinned version would vanish from it,
+# and the image build would fail, the day Debian publishes the next one.
+# A snapshot keeps every version it ever served. check-valid-until=no is
+# needed because a snapshot's Release file is past its expiry date by
+# design; apt still checks its signature against the base's Debian keyring.
+#
+# The build fails once a base carrying a newer version is taken (apt does not
+# downgrade): drop that package, or the whole step once the base carries
+# every fix. To add a fix, take a snapshot that carries it. Currently: zlib1g
+# (CVE-2026-85091), libzstd1 (CVE-2026-124851) and the four PAM packages
+# (CVE-2025-6020).
+RUN echo "deb [check-valid-until=no] https://snapshot.debian.org/archive/debian-security/20261201T194039Z bookworm-security main" \
+      > /tmp/snapshot.list \
+ && apt-get -o Dir::Etc::SourceList=/tmp/snapshot.list -o Dir::Etc::SourceParts=/nonexistent update \
+ && apt-get -o Dir::Etc::SourceList=/tmp/snapshot.list -o Dir::Etc::SourceParts=/nonexistent \
+      install --yes --no-install-recommends --only-upgrade \
       zlib1g=1:1.2.13.dfsg-1+deb12u1 \
       libzstd1=1.5.4+dfsg2-5+deb12u1 \
       libpam0g=1.5.2-6+deb12u3 \
       libpam-runtime=1.5.2-6+deb12u3 \
       libpam-modules=1.5.2-6+deb12u3 \
       libpam-modules-bin=1.5.2-6+deb12u3 \
- && rm -rf /var/lib/apt/lists/*
+ && rm -rf /var/lib/apt/lists/* /tmp/snapshot.list
 
 WORKDIR /app
 
