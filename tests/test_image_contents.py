@@ -43,7 +43,9 @@ def _apt_steps() -> list[str]:
     return [i for i in _instructions() if re.search(r"\b(apt-get|apt|apk|dpkg)\b", i)]
 
 
-_SNAPSHOT_SOURCES = "-o Dir::Etc::SourceList=/tmp/snapshot.list -o Dir::Etc::SourceParts=/nonexistent"
+_SNAPSHOT_SOURCES = (
+    "-o Dir::Etc::SourceList=/tmp/snapshot.list -o Dir::Etc::SourceParts=/nonexistent"
+)
 
 
 def _commands(step: str) -> list[str]:
@@ -56,7 +58,7 @@ def test_there_is_at_most_one_apt_step() -> None:
     assert len(_apt_steps()) <= 1, _apt_steps()
 
 
-@pytest.mark.parametrize("step", _apt_steps())
+@pytest.mark.parametrize("step", _apt_steps(), ids=lambda _: "apt-step")
 def test_the_apt_step_upgrades_from_a_snapshot_and_adds_nothing(step: str) -> None:
     """--only-upgrade skips a name the base does not have, so no package is added,
     and the only source is a fixed snapshot, so a pinned version cannot vanish."""
@@ -74,7 +76,7 @@ def test_the_apt_step_upgrades_from_a_snapshot_and_adds_nothing(step: str) -> No
     assert install.startswith(upgrade), install
 
 
-@pytest.mark.parametrize("step", _apt_steps())
+@pytest.mark.parametrize("step", _apt_steps(), ids=lambda _: "apt-step")
 def test_every_upgraded_package_names_its_exact_version(step: str) -> None:
     """A bare name would take whatever the snapshot's newest version is."""
     (install,) = [c for c in _commands(step) if " install " in c]
