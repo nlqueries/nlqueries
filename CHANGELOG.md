@@ -322,6 +322,19 @@ All notable changes to `nlqueries-core` are documented here. Format loosely foll
   `3.0.22-1~deb12u2` (CVE-2026-84782, an information disclosure in DTLS) and
   apt `2.6.2` (CVE-2026-109518, remote code execution via hard-link reuse),
   both reported against the image, and Python 3.11.18 in place of 3.11.17.
+- **The image upgrades six of the base image's Debian packages to their
+  security releases:** zlib1g `1:1.2.13.dfsg-1+deb12u1` (CVE-2026-85091, a heap
+  overflow in `gz_vacate()`), libzstd1 `1.5.4+dfsg2-5+deb12u1`
+  (CVE-2026-124851, an information disclosure through an uninitialized buffer)
+  and libpam0g, libpam-runtime, libpam-modules and libpam-modules-bin
+  `1.5.2-6+deb12u3` (CVE-2025-6020, a directory traversal), all reported
+  against the image. No `python:3.11-slim-bookworm` digest carries them yet,
+  so the `Dockerfile` installs these exact versions over the base's and adds
+  no package of its own. It takes them from a fixed snapshot of
+  bookworm-security on snapshot.debian.org rather than the live archive,
+  which drops a version when Debian publishes the next one and would then
+  fail the image build. The step goes when a base that carries them is
+  taken.
 
 ### Fixed
 

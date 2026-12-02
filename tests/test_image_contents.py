@@ -2,7 +2,9 @@
 
 The Dockerfile adds nothing over the base image: the healthcheck is Python,
 which the base already has, so an HTTP client such as `curl` would be one more
-package to patch for nothing. The compose file and the docs name a released
+package to patch for nothing. Its one apt step only upgrades packages the
+base already has, to exact versions, while no base digest carries a Debian
+security release yet. The compose file and the docs name a released
 version of the image rather than `:latest`, so `docker compose up` starts the
 release they were written for.
 """
@@ -37,8 +39,51 @@ def test_no_instruction_installs_or_runs_curl() -> None:
     assert not [i for i in _instructions() if re.search(r"\bcurl\b", i)]
 
 
-def test_no_system_packages_are_installed_over_the_base() -> None:
-    assert not [i for i in _instructions() if re.search(r"\b(apt-get|apt|apk)\b", i)]
+def _apt_steps() -> list[str]:
+    return [i for i in _instructions() if re.search(r"\b(apt-get|apt|apk|dpkg)\b", i)]
+
+
+_SNAPSHOT_SOURCES = (
+    "-o Dir::Etc::SourceList=/tmp/snapshot.list -o Dir::Etc::SourceParts=/nonexistent"
+)
+
+
+def _commands(step: str) -> list[str]:
+    """A RUN step's `&&`-separated commands, whitespace collapsed."""
+    return [" ".join(c.split()) for c in step.removeprefix("RUN ").split("&&")]
+
+
+def test_there_is_at_most_one_apt_step() -> None:
+    """None once the base carries every fix; the checks below then have nothing to check."""
+    assert len(_apt_steps()) <= 1, _apt_steps()
+
+
+@pytest.mark.parametrize("step", _apt_steps(), ids=lambda _: "apt-step")
+def test_the_apt_step_upgrades_from_a_snapshot_and_adds_nothing(step: str) -> None:
+    """--only-upgrade skips a name the base does not have, so no package is added,
+    and the only source is a fixed snapshot, so a pinned version cannot vanish."""
+    commands = _commands(step)
+    assert re.fullmatch(
+        r'echo "deb \[check-valid-until=no\] '
+        r"https://snapshot\.debian\.org/archive/debian-security/\d{8}T\d{6}Z "
+        r'bookworm-security main" > /tmp/snapshot\.list',
+        commands[0],
+    ), commands[0]
+    assert commands[-1] == "rm -rf /var/lib/apt/lists/* /tmp/snapshot.list"
+    update, install = commands[1:-1]
+    assert update == f"apt-get {_SNAPSHOT_SOURCES} update"
+    upgrade = f"apt-get {_SNAPSHOT_SOURCES} install --yes --no-install-recommends --only-upgrade "
+    assert install.startswith(upgrade), install
+
+
+@pytest.mark.parametrize("step", _apt_steps(), ids=lambda _: "apt-step")
+def test_every_upgraded_package_names_its_exact_version(step: str) -> None:
+    """A bare name would take whatever the snapshot's newest version is."""
+    (install,) = [c for c in _commands(step) if " install " in c]
+    packages = [w for w in install.split() if not w.startswith("-") and "::" not in w][2:]
+    assert packages
+    pinned = re.compile(r"[a-z0-9][a-z0-9.+-]+=[0-9][A-Za-z0-9.+:~-]*")
+    assert all(pinned.fullmatch(p) for p in packages), packages
 
 
 def test_pip_is_removed_after_its_last_use() -> None:
