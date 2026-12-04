@@ -1,7 +1,7 @@
 {
  "format": "nlq-rates-v1",
- "effective_from": "2026-12-03",
- "published": "2026-12-03",
+ "effective_from": "2026-12-04",
+ "published": "2026-12-04",
  "models": {
   "abliteration/abliterated-model": {
    "cache_read_input_token_cost": 1e-07,
@@ -2932,6 +2932,14 @@
    "input_cost_per_token": 1.2e-07,
    "output_cost_per_token": 0.0
   },
+  "azure_ai/eu/grok-4-1-fast-non-reasoning": {
+   "input_cost_per_token": 2.2e-07,
+   "output_cost_per_token": 5.5e-07
+  },
+  "azure_ai/eu/grok-4-1-fast-reasoning": {
+   "input_cost_per_token": 2.2e-07,
+   "output_cost_per_token": 5.5e-07
+  },
   "azure_ai/eu/Microsoft-Decision-1.1": {
    "input_cost_per_token": 5e-08,
    "output_cost_per_token": 0.0
@@ -3450,6 +3458,14 @@
    "input_cost_per_token": 1.25e-07,
    "output_cost_per_token": 5e-07
   },
+  "azure_ai/us/grok-4-1-fast-non-reasoning": {
+   "input_cost_per_token": 2.2e-07,
+   "output_cost_per_token": 5.5e-07
+  },
+  "azure_ai/us/grok-4-1-fast-reasoning": {
+   "input_cost_per_token": 2.2e-07,
+   "output_cost_per_token": 5.5e-07
+  },
   "azure_ai/us/Microsoft-Decision-1.1": {
    "input_cost_per_token": 4.6e-08,
    "output_cost_per_token": 0.0
@@ -3635,7 +3651,7 @@
    "output_cost_per_token": 5e-07
   },
   "baseten/zai-org/GLM-5.4": {
-   "cache_read_input_token_cost": 1.4e-07,
+   "cache_read_input_token_cost": 1.8e-07,
    "input_cost_per_token": 1.4e-06,
    "output_cost_per_token": 4.4e-06
   },
@@ -7653,14 +7669,14 @@
    "output_cost_per_token_above_272k_tokens": 1.98e-06
   },
   "bedrock_mantle/openai.gpt-5.6-sol": {
-   "input_cost_per_token": 4.4e-06,
-   "input_cost_per_token_above_272k_tokens": 8.8e-06,
-   "cache_creation_input_token_cost": 5.5e-06,
-   "cache_creation_input_token_cost_above_272k_tokens": 1.1e-05,
-   "cache_read_input_token_cost": 4.4e-07,
-   "cache_read_input_token_cost_above_272k_tokens": 8.8e-07,
-   "output_cost_per_token": 2.2e-05,
-   "output_cost_per_token_above_272k_tokens": 3.3e-05
+   "input_cost_per_token": 5.5e-06,
+   "input_cost_per_token_above_272k_tokens": 1.1e-05,
+   "cache_creation_input_token_cost": 6.875e-06,
+   "cache_creation_input_token_cost_above_272k_tokens": 1.375e-05,
+   "cache_read_input_token_cost": 5.5e-07,
+   "cache_read_input_token_cost_above_272k_tokens": 1.1e-06,
+   "output_cost_per_token": 3.3e-05,
+   "output_cost_per_token_above_272k_tokens": 4.95e-05
   },
   "bedrock_mantle/openai.gpt-5.6-terra": {
    "input_cost_per_token": 2.2e-06,
@@ -9433,16 +9449,19 @@
    "output_cost_per_token": 3.0002e-07
   },
   "databricks/databricks-grok-4-6": {
-   "cache_creation_input_token_cost": 2.49998e-06,
-   "cache_read_input_token_cost": 6.2503e-07,
-   "input_cost_per_token": 2.49998e-06,
-   "output_cost_per_token": 7.50001e-06
+   "cache_creation_input_token_cost": 1.99998e-06,
+   "cache_read_input_token_cost": 5.0002e-07,
+   "input_cost_per_token": 1.99998e-06,
+   "output_cost_per_token": 6.00001e-06
   },
   "databricks/databricks-grok-4-7": {
-   "cache_creation_input_token_cost": 2.49998e-06,
-   "cache_read_input_token_cost": 6.2503e-07,
-   "input_cost_per_token": 2.49998e-06,
-   "output_cost_per_token": 7.50001e-06
+   "cache_creation_input_token_cost": 1.99998e-06,
+   "cache_read_input_token_cost": 5.0002e-07,
+   "cache_read_input_token_cost_above_200k_tokens": 9.9999e-07,
+   "input_cost_per_token": 1.99998e-06,
+   "input_cost_per_token_above_200k_tokens": 4.00002e-06,
+   "output_cost_per_token": 6.00001e-06,
+   "output_cost_per_token_above_200k_tokens": 1.200002e-05
   },
   "databricks/databricks-gte-large-en": {
    "cache_creation_input_token_cost": 1.2999e-07,
@@ -13751,14 +13770,14 @@
    "output_cost_per_token_above_272k_tokens": 1.8e-06
   },
   "global.openai.gpt-5.6-sol": {
-   "input_cost_per_token": 4e-06,
-   "input_cost_per_token_above_272k_tokens": 8e-06,
-   "cache_creation_input_token_cost": 5e-06,
-   "cache_creation_input_token_cost_above_272k_tokens": 1e-05,
-   "cache_read_input_token_cost": 4e-07,
-   "cache_read_input_token_cost_above_272k_tokens": 8e-07,
-   "output_cost_per_token": 2e-05,
-   "output_cost_per_token_above_272k_tokens": 3e-05
+   "input_cost_per_token": 5e-06,
+   "input_cost_per_token_above_272k_tokens": 1e-05,
+   "cache_creation_input_token_cost": 6.25e-06,
+   "cache_creation_input_token_cost_above_272k_tokens": 1.25e-05,
+   "cache_read_input_token_cost": 5e-07,
+   "cache_read_input_token_cost_above_272k_tokens": 1e-06,
+   "output_cost_per_token": 3e-05,
+   "output_cost_per_token_above_272k_tokens": 4.5e-05
   },
   "global.openai.gpt-5.6-terra": {
    "input_cost_per_token": 2e-06,
@@ -18920,14 +18939,14 @@
    "cache_read_input_token_cost": 7.5e-08
   },
   "perplexity/google/gemini-4-argon": {
-   "input_cost_per_token": 2e-06,
-   "output_cost_per_token": 1e-05,
-   "cache_read_input_token_cost": 1e-07
+   "input_cost_per_token": 4e-06,
+   "output_cost_per_token": 2e-05,
+   "cache_read_input_token_cost": 2e-07
   },
   "perplexity/google/gemini-4-carbon": {
-   "input_cost_per_token": 2e-06,
-   "output_cost_per_token": 1e-05,
-   "cache_read_input_token_cost": 1e-07
+   "input_cost_per_token": 4e-06,
+   "output_cost_per_token": 2e-05,
+   "cache_read_input_token_cost": 2e-07
   },
   "perplexity/google/gemini-4-hydrogen": {
    "input_cost_per_token": 1.5e-06,
@@ -20659,6 +20678,11 @@
    "input_cost_per_token": 9.8e-07,
    "output_cost_per_token": 3.08e-06
   },
+  "scx-ai/GLM-5.4": {
+   "cache_read_input_token_cost": 2.6e-07,
+   "input_cost_per_token": 1.4e-06,
+   "output_cost_per_token": 4.4e-06
+  },
   "scx-ai/Kimi-K3": {
    "cache_read_input_token_cost": 2.8e-07,
    "input_cost_per_token": 2.83e-06,
@@ -22006,14 +22030,14 @@
    "output_cost_per_token_above_272k_tokens": 1.98e-06
   },
   "us.openai.gpt-5.6-sol": {
-   "input_cost_per_token": 4.4e-06,
-   "input_cost_per_token_above_272k_tokens": 8.8e-06,
-   "cache_creation_input_token_cost": 5.5e-06,
-   "cache_creation_input_token_cost_above_272k_tokens": 1.1e-05,
-   "cache_read_input_token_cost": 4.4e-07,
-   "cache_read_input_token_cost_above_272k_tokens": 8.8e-07,
-   "output_cost_per_token": 2.2e-05,
-   "output_cost_per_token_above_272k_tokens": 3.3e-05
+   "input_cost_per_token": 5.5e-06,
+   "input_cost_per_token_above_272k_tokens": 1.1e-05,
+   "cache_creation_input_token_cost": 6.875e-06,
+   "cache_creation_input_token_cost_above_272k_tokens": 1.375e-05,
+   "cache_read_input_token_cost": 5.5e-07,
+   "cache_read_input_token_cost_above_272k_tokens": 1.1e-06,
+   "output_cost_per_token": 3.3e-05,
+   "output_cost_per_token_above_272k_tokens": 4.95e-05
   },
   "us.openai.gpt-5.6-terra": {
    "input_cost_per_token": 2.2e-06,
@@ -23691,7 +23715,7 @@
   "wandb/deepseek-ai/DeepSeek-V4.1-Flash": {
    "cache_read_input_token_cost": 2e-09,
    "input_cost_per_token": 1.3e-07,
-   "output_cost_per_token": 6.5e-07
+   "output_cost_per_token": 5.9e-07
   },
   "wandb/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
    "cache_read_input_token_cost": 6e-09,
