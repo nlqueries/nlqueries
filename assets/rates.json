@@ -1,7 +1,7 @@
 {
  "format": "nlq-rates-v1",
- "effective_from": "2026-12-04",
- "published": "2026-12-04",
+ "effective_from": "2026-12-05",
+ "published": "2026-12-05",
  "models": {
   "abliteration/abliterated-model": {
    "cache_read_input_token_cost": 1e-07,
@@ -9456,6 +9456,7 @@
   },
   "databricks/databricks-grok-4-7": {
    "cache_creation_input_token_cost": 1.99998e-06,
+   "cache_creation_input_token_cost_above_200k_tokens": 4.00002e-06,
    "cache_read_input_token_cost": 5.0002e-07,
    "cache_read_input_token_cost_above_200k_tokens": 9.9999e-07,
    "input_cost_per_token": 1.99998e-06,
@@ -15232,14 +15233,14 @@
    "output_cost_per_token": 7.1e-07
   },
   "groq/openai/gpt-oss-20b": {
-   "cache_read_input_token_cost": 3.75e-08,
-   "input_cost_per_token": 7.5e-08,
-   "output_cost_per_token": 3e-07
+   "cache_read_input_token_cost": 9e-08,
+   "input_cost_per_token": 1.7e-07,
+   "output_cost_per_token": 3.6e-07
   },
   "groq/openai/gpt-oss-safeguard-20b": {
-   "cache_read_input_token_cost": 3.75e-08,
-   "input_cost_per_token": 7.5e-08,
-   "output_cost_per_token": 3e-07
+   "cache_read_input_token_cost": 9e-08,
+   "input_cost_per_token": 1.7e-07,
+   "output_cost_per_token": 3.6e-07
   },
   "groq/qwen/qwen3.8-27b": {
    "input_cost_per_token": 8e-07,
@@ -16364,6 +16365,75 @@
   "llamagate/qwen3-vl-8b": {
    "input_cost_per_token": 1.5e-07,
    "output_cost_per_token": 5.5e-07
+  },
+  "lyceum/deepseek/deepseek-v4-flash-0731": {
+   "cache_read_input_token_cost": 6e-08,
+   "input_cost_per_token": 2.5e-07,
+   "output_cost_per_token": 3e-07
+  },
+  "lyceum/deepseek/deepseek-v4.1-flash": {
+   "cache_read_input_token_cost": 3.3e-08,
+   "input_cost_per_token": 3.3e-07,
+   "output_cost_per_token": 1.3e-06
+  },
+  "lyceum/deepseek/deepseek-v4.1-flash-1017": {
+   "cache_read_input_token_cost": 3.3e-08,
+   "input_cost_per_token": 3.3e-07,
+   "output_cost_per_token": 1.3e-06
+  },
+  "lyceum/minimax/minimax-m3.1-flash": {
+   "cache_read_input_token_cost": 7.5e-08,
+   "input_cost_per_token": 3e-07,
+   "output_cost_per_token": 1.2e-06
+  },
+  "lyceum/moonshotai/kimi-k2.7-code": {
+   "cache_read_input_token_cost": 3.1e-07,
+   "input_cost_per_token": 1.25e-06,
+   "output_cost_per_token": 4.5e-06
+  },
+  "lyceum/moonshotai/kimi-k3.1-pro": {
+   "cache_read_input_token_cost": 2e-07,
+   "input_cost_per_token": 2e-06,
+   "output_cost_per_token": 1e-05
+  },
+  "lyceum/qwen/qwen3-embedding-8b": {
+   "input_cost_per_token": 2e-08,
+   "output_cost_per_token": 0.0
+  },
+  "lyceum/qwen/qwen3.8-2.4t-a95b": {
+   "cache_read_input_token_cost": 6.3e-07,
+   "input_cost_per_token": 2.5e-06,
+   "output_cost_per_token": 6e-06
+  },
+  "lyceum/qwen/qwen3.8-27b": {
+   "cache_read_input_token_cost": 1e-07,
+   "input_cost_per_token": 4e-07,
+   "output_cost_per_token": 2.4e-06
+  },
+  "lyceum/qwen/qwen3.8-27b-instant": {
+   "cache_read_input_token_cost": 1e-07,
+   "input_cost_per_token": 4e-07,
+   "output_cost_per_token": 2.4e-06
+  },
+  "lyceum/z-ai/glm-5.3": {
+   "cache_read_input_token_cost": 2.6e-07,
+   "input_cost_per_token": 1.4e-06,
+   "output_cost_per_token": 4.4e-06
+  },
+  "lyceum/z-ai/glm-5.3-flash": {
+   "cache_read_input_token_cost": 5e-08,
+   "input_cost_per_token": 2e-07,
+   "output_cost_per_token": 5e-07
+  },
+  "lyceum/z-ai/glm-5.3-flash-instant": {
+   "cache_read_input_token_cost": 5e-08,
+   "input_cost_per_token": 2e-07,
+   "output_cost_per_token": 5e-07
+  },
+  "lyceum/z-ai/glm-5.3-instant": {
+   "cache_read_input_token_cost": 2.6e-07,
+   "input_cost_per_token": 1.4e-06,
+   "output_cost_per_token": 4.4e-06
   },
   "meta.llama2-13b-chat-v1": {
    "input_cost_per_token": 7.5e-07,
@@ -23079,6 +23149,10 @@
   "vertex_ai/gemini-3.5-live-translate-preview": {
    "input_cost_per_token": 3.5e-06,
    "output_cost_per_token": 2.1e-05
+  },
+  "vertex_ai/gemini-3.5-transcribe": {
+   "input_cost_per_token": 2e-06,
+   "output_cost_per_token": 1.2e-05
   },
   "vertex_ai/gemini-3.5-transcribe-live-preview": {
    "input_cost_per_token": 3.5e-06,
