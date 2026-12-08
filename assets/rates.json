@@ -1,7 +1,7 @@
 {
  "format": "nlq-rates-v1",
- "effective_from": "2026-12-05",
- "published": "2026-12-05",
+ "effective_from": "2026-12-08",
+ "published": "2026-12-08",
  "models": {
   "abliteration/abliterated-model": {
    "cache_read_input_token_cost": 1e-07,
@@ -9546,6 +9546,12 @@
    "cache_creation_input_token_cost": 4.2e-08,
    "cache_read_input_token_cost": 4.2e-08,
    "input_cost_per_token": 4.2e-08,
+   "output_cost_per_token": 0.0
+  },
+  "databricks/system.ai.amazon-ergo-1-0": {
+   "cache_creation_input_token_cost": 0.0,
+   "cache_read_input_token_cost": 0.0,
+   "input_cost_per_token": 0.0,
    "output_cost_per_token": 0.0
   },
   "databricks/system.ai.claude-fable-5-2": {
