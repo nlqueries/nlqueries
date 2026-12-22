@@ -320,6 +320,14 @@ All notable changes to `nlqueries-core` are documented here. Format loosely foll
   6.2.0, tokenizers 0.23.3 and litellm 1.110.4 (the first that accept it are
   6.2.0, 0.23.3 and 1.110.0). kernels 0.19.3 joins the lock as a new
   requirement of transformers.
+- **pillow has an advisory with no fixed release (CVE-2026-137940).** Dividing
+  an image by -1 with pillow's `ImageMath` can crash the process, in every
+  release up to 13.0.0. pillow is installed only with the `docs` extra,
+  through pdfplumber; the image does not carry it. nlqueries and pdfplumber do
+  not use `ImageMath`, so CI's dependency scan ignores this one advisory until
+  2027-02-01. If your own code shares the environment and runs `ImageMath` on
+  images you do not trust, avoid integer division and modulo there, and
+  upgrade pillow once a fixed release is out.
 - **The image no longer carries pip.** pip has its own copies of certifi,
   urllib3, msgpack and setuptools, older than the lock's and loaded by nothing
   but pip; the image scan reported their advisories against the image
