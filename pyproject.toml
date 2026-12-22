@@ -71,7 +71,7 @@ dependencies = [
     # constraint (docs/dependency-locking.md). filelock before 4.2.1 has
     # advisories (CVE-2026-112907, CVE-2026-112913, CVE-2026-112940).
     # litellm 1.104 to 1.108.2 cap it below 4; 1.108.3 and later allow it
-    # (filelock<5), and the lock is on 1.109. Kept so that an environment held
+    # (filelock<5), and the lock is on 1.110. Kept so that an environment held
     # on one of the capping releases fails to resolve rather than installing
     # the vulnerable 3.x.
     "filelock>=4.2.1",

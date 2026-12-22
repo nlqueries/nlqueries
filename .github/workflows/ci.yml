@@ -92,8 +92,18 @@ jobs:
           # is flagged by PYSEC-2026-3447 (fixed in 83.0.0). Upgrading resolves it
           # for real (a fix exists), rather than ignoring the advisory.
           pip install --upgrade "setuptools>=83.0.0"
+          # CVE-2026-137940, pillow up to 13.0.0, with no fixed release yet:
+          # ImageMath's integer divide and modulo crash on INT32_MIN by -1.
+          # pillow comes only with the docs extra, through pdfplumber; it is in
+          # neither the lock nor the image, and neither nlqueries nor pdfplumber
+          # uses ImageMath. Added 2026-12-22. From 2027-02-01 the job fails on
+          # it again; take this out sooner if a fixed pillow is released.
+          ignore=""
+          if [ "$(date -u +%Y%m%d)" -lt 20270201 ]; then
+            ignore="--ignore-vuln CVE-2026-137940"
+          fi
           # --skip-editable: nlqueries-core is installed as -e . and is not on PyPI.
-          pip-audit --skip-editable
+          pip-audit --skip-editable $ignore
 
   # -------------------------------------------------------------------------
   # 2b. Dependency CVE audit of the shipped lock
