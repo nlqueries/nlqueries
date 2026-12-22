@@ -94,6 +94,14 @@ RUN mkdir -p nlqueries && touch nlqueries/__init__.py \
  && rm -rf nlqueries \
  && python -m pip uninstall --yes pip
 
+# No compiled kernels from the Hugging Face Hub at runtime. From 5.25.0
+# transformers turns `kernels` on whenever it loads a model. On a GPU (cuda,
+# rocm or xpu) that replaces layers such as GELU, which the embedding model has,
+# with a compiled kernel downloaded from the Hub: native code that
+# requirements/core.lock does not hash. On a CPU it downloads nothing. With this
+# set every device runs torch's own layers, as before 5.25.0.
+ENV USE_HUB_KERNELS=NO
+
 # ── application source ────────────────────────────────────────────────────────
 COPY nlqueries/ ./nlqueries/
 
