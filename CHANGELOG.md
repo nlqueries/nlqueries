@@ -307,6 +307,19 @@ All notable changes to `nlqueries-core` are documented here. Format loosely foll
 
 ### Security
 
+- **The lock moves past three packages' advisories.** filelock goes to 4.3.0
+  (thirty advisories published on 2026-12-04, CVE-2026-144333 among them, most
+  about lock files that another local user can tamper with),
+  snowflake-connector-python to 5.2.0 (CVE-2026-123859, SQL injection through
+  `write_pandas()` column names when identifier quoting is turned off), and
+  transformers to 5.25.0 (CVE-2026-145808, in the `transformers serve`
+  command). nlqueries neither calls `write_pandas()` nor runs `transformers
+  serve`, but the image ships both packages. transformers 5.25.0 requires
+  huggingface-hub 2.x, so huggingface-hub moves to 2.5.0, and three packages
+  that capped it below 2 move to releases that do not: sentence-transformers
+  6.2.0, tokenizers 0.23.3 and litellm 1.110.4 (the first that accept it are
+  6.2.0, 0.23.3 and 1.110.0). kernels 0.19.3 joins the lock as a new
+  requirement of transformers.
 - **The image no longer carries pip.** pip has its own copies of certifi,
   urllib3, msgpack and setuptools, older than the lock's and loaded by nothing
   but pip; the image scan reported their advisories against the image
