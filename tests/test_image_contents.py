@@ -35,6 +35,13 @@ def _compose_image() -> str:
     return image
 
 
+def test_the_image_downloads_no_compiled_kernels() -> None:
+    """transformers 5.25.0 and later fetch compiled GPU kernels from the Hub on
+    model load unless this is off, and the hashed lock does not cover them."""
+    env = " ".join(i[4:] for i in _instructions() if i.startswith("ENV "))
+    assert re.findall(r"\bUSE_HUB_KERNELS=(\S+)", env) == ["NO"]
+
+
 def test_no_instruction_installs_or_runs_curl() -> None:
     assert not [i for i in _instructions() if re.search(r"\bcurl\b", i)]
 

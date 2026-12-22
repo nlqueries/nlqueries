@@ -320,6 +320,12 @@ All notable changes to `nlqueries-core` are documented here. Format loosely foll
   6.2.0, tokenizers 0.23.3 and litellm 1.110.4 (the first that accept it are
   6.2.0, 0.23.3 and 1.110.0). kernels 0.19.3 joins the lock as a new
   requirement of transformers.
+- **The image does not download compiled kernels for a GPU.** transformers
+  5.25.0 fetches them from the Hugging Face Hub when it loads a model on a GPU,
+  outside the hashed lock. The image sets `USE_HUB_KERNELS=NO`, so the
+  embedding model runs on torch's own layers, as it did before. A CPU is not
+  affected either way. If you installed nlqueries with pip, use a GPU and have
+  transformers 5.25.0 or later, set the variable yourself for the same effect.
 - **pillow has an advisory with no fixed release (CVE-2026-137940).** Dividing
   an image by -1 with pillow's `ImageMath` can crash the process, in every
   release up to 13.0.0. pillow is installed only with the `docs` extra,
