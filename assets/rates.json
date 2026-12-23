@@ -1,7 +1,7 @@
 {
  "format": "nlq-rates-v1",
- "effective_from": "2026-12-22",
- "published": "2026-12-22",
+ "effective_from": "2026-12-23",
+ "published": "2026-12-23",
  "models": {
   "abliteration/abliterated-model": {
    "cache_read_input_token_cost": 1e-07,
@@ -874,6 +874,12 @@
    "input_cost_per_token": 4e-06,
    "output_cost_per_token": 2e-05
   },
+  "anthropic_google_cloud/claude-opus-5-6": {
+   "cache_creation_input_token_cost": 5e-06,
+   "cache_read_input_token_cost": 2e-07,
+   "input_cost_per_token": 4e-06,
+   "output_cost_per_token": 2e-05
+  },
   "anthropic_google_cloud/claude-sonnet-4-6": {
    "cache_creation_input_token_cost": 3.75e-06,
    "cache_read_input_token_cost": 3e-07,
@@ -887,6 +893,12 @@
    "output_cost_per_token": 1e-05
   },
   "anthropic_google_cloud/claude-sonnet-5-5": {
+   "cache_creation_input_token_cost": 2.5e-06,
+   "cache_read_input_token_cost": 1e-07,
+   "input_cost_per_token": 2e-06,
+   "output_cost_per_token": 1e-05
+  },
+  "anthropic_google_cloud/claude-sonnet-5-6": {
    "cache_creation_input_token_cost": 2.5e-06,
    "cache_read_input_token_cost": 1e-07,
    "input_cost_per_token": 2e-06,
@@ -9952,16 +9964,16 @@
    "output_cost_per_token": 4.000003e-05
   },
   "databricks/system.ai.claude-opus-5-6": {
-   "cache_creation_input_token_cost": 4e-06,
-   "cache_read_input_token_cost": 2e-07,
-   "input_cost_per_token": 4e-06,
-   "output_cost_per_token": 2e-05
+   "cache_creation_input_token_cost": 5.00003e-06,
+   "cache_read_input_token_cost": 1.9999e-07,
+   "input_cost_per_token": 4.00001e-06,
+   "output_cost_per_token": 1.999998e-05
   },
   "databricks/system.ai.claude-sonnet-5-6": {
-   "cache_creation_input_token_cost": 2e-06,
-   "cache_read_input_token_cost": 1e-07,
-   "input_cost_per_token": 2e-06,
-   "output_cost_per_token": 1e-05
+   "cache_creation_input_token_cost": 2.49998e-06,
+   "cache_read_input_token_cost": 1.0003e-07,
+   "input_cost_per_token": 1.99997e-06,
+   "output_cost_per_token": 9.99999e-06
   },
   "databricks/system.ai.gemini-4-carbon": {
    "cache_creation_input_token_cost": 5.00003e-06,
@@ -9982,10 +9994,10 @@
    "output_cost_per_token": 1.874999e-05
   },
   "databricks/system.ai.gemini-helium": {
-   "cache_creation_input_token_cost": 1.5e-06,
-   "cache_read_input_token_cost": 7.5e-08,
-   "input_cost_per_token": 1.5e-06,
-   "output_cost_per_token": 7.5e-06
+   "cache_creation_input_token_cost": 1.50002e-06,
+   "cache_read_input_token_cost": 7.498e-08,
+   "input_cost_per_token": 1.50002e-06,
+   "output_cost_per_token": 7.50002e-06
   },
   "databricks/system.ai.gpt-6-2-astra": {
    "cache_creation_input_token_cost": 9.99999e-06,
@@ -12848,14 +12860,14 @@
    "output_cost_per_token": 9e-07
   },
   "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex": {
-   "cache_read_input_token_cost": 1.5e-09,
+   "cache_read_input_token_cost": 0.0,
    "input_cost_per_token": 7.5e-08,
-   "output_cost_per_token": 3e-07
+   "output_cost_per_token": 6e-07
   },
   "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot": {
-   "cache_read_input_token_cost": 7.5e-10,
+   "cache_read_input_token_cost": 0.0,
    "input_cost_per_token": 3.75e-08,
-   "output_cost_per_token": 1.5e-07
+   "output_cost_per_token": 3e-07
   },
   "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot": {
    "cache_read_input_token_cost": 1.5e-09,
@@ -17575,6 +17587,11 @@
    "output_cost_per_token": 2.5e-07
   },
   "mistral/deepseek-v4-1-flash-1017": {
+   "cache_read_input_token_cost": 7e-09,
+   "input_cost_per_token": 3e-07,
+   "output_cost_per_token": 1.2e-06
+  },
+  "mistral/deepseek-v4-1-flash-1214": {
    "cache_read_input_token_cost": 7e-09,
    "input_cost_per_token": 3e-07,
    "output_cost_per_token": 1.2e-06
