@@ -1,7 +1,7 @@
 {
  "format": "nlq-rates-v1",
- "effective_from": "2026-12-25",
- "published": "2026-12-25",
+ "effective_from": "2026-12-26",
+ "published": "2026-12-26",
  "models": {
   "abliteration/abliterated-model": {
    "cache_read_input_token_cost": 1e-07,
@@ -8032,14 +8032,14 @@
    "output_cost_per_token_above_272k_tokens": 6.6e-05
   },
   "bedrock_mantle/openai.gpt-daybreak-blue-5.6-sol": {
-   "input_cost_per_token": 4.4e-06,
-   "input_cost_per_token_above_272k_tokens": 8.8e-06,
-   "cache_creation_input_token_cost": 5.5e-06,
-   "cache_creation_input_token_cost_above_272k_tokens": 1.1e-05,
-   "cache_read_input_token_cost": 4.4e-07,
-   "cache_read_input_token_cost_above_272k_tokens": 8.8e-07,
-   "output_cost_per_token": 2.2e-05,
-   "output_cost_per_token_above_272k_tokens": 3.3e-05
+   "input_cost_per_token": 5.5e-06,
+   "input_cost_per_token_above_272k_tokens": 1.1e-05,
+   "cache_creation_input_token_cost": 6.875e-06,
+   "cache_creation_input_token_cost_above_272k_tokens": 1.375e-05,
+   "cache_read_input_token_cost": 5.5e-07,
+   "cache_read_input_token_cost_above_272k_tokens": 1.1e-06,
+   "output_cost_per_token": 3.3e-05,
+   "output_cost_per_token_above_272k_tokens": 4.95e-05
   },
   "bedrock_mantle/openai.gpt-daybreak-blue-6-luna": {
    "input_cost_per_token": 1.1e-07,
@@ -12240,6 +12240,11 @@
    "input_cost_per_token": 7e-08,
    "output_cost_per_token": 2.81e-07
   },
+  "fireworks_ai/accounts/fireworks/models/hy4p1-flash": {
+   "cache_read_input_token_cost": 3e-09,
+   "input_cost_per_token": 7e-08,
+   "output_cost_per_token": 2.81e-07
+  },
   "fireworks_ai/accounts/fireworks/models/inkling": {
    "cache_read_input_token_cost": 1.7e-07,
    "input_cost_per_token": 1e-06,
@@ -14866,14 +14871,14 @@
    "output_cost_per_token_above_272k_tokens": 6e-05
   },
   "global.openai.gpt-daybreak-blue-5.6-sol": {
-   "input_cost_per_token": 4e-06,
-   "input_cost_per_token_above_272k_tokens": 8e-06,
-   "cache_creation_input_token_cost": 5e-06,
-   "cache_creation_input_token_cost_above_272k_tokens": 1e-05,
-   "cache_read_input_token_cost": 4e-07,
-   "cache_read_input_token_cost_above_272k_tokens": 8e-07,
-   "output_cost_per_token": 2e-05,
-   "output_cost_per_token_above_272k_tokens": 3e-05
+   "input_cost_per_token": 5e-06,
+   "input_cost_per_token_above_272k_tokens": 1e-05,
+   "cache_creation_input_token_cost": 6.25e-06,
+   "cache_creation_input_token_cost_above_272k_tokens": 1.25e-05,
+   "cache_read_input_token_cost": 5e-07,
+   "cache_read_input_token_cost_above_272k_tokens": 1e-06,
+   "output_cost_per_token": 3e-05,
+   "output_cost_per_token_above_272k_tokens": 4.5e-05
   },
   "global.openai.gpt-daybreak-blue-6-luna": {
    "input_cost_per_token": 1e-07,
@@ -16332,6 +16337,11 @@
    "output_cost_per_token": 1.2e-06
   },
   "huawei_maas/deepseek-v4.1-flash-1017": {
+   "cache_read_input_token_cost": 6e-09,
+   "input_cost_per_token": 3e-07,
+   "output_cost_per_token": 1.2e-06
+  },
+  "huawei_maas/deepseek-v4.1-flash-1214": {
    "cache_read_input_token_cost": 6e-09,
    "input_cost_per_token": 3e-07,
    "output_cost_per_token": 1.2e-06
@@ -24512,14 +24522,14 @@
    "output_cost_per_token_above_272k_tokens": 6.6e-05
   },
   "us.openai.gpt-daybreak-blue-5.6-sol": {
-   "input_cost_per_token": 4.4e-06,
-   "input_cost_per_token_above_272k_tokens": 8.8e-06,
-   "cache_creation_input_token_cost": 5.5e-06,
-   "cache_creation_input_token_cost_above_272k_tokens": 1.1e-05,
-   "cache_read_input_token_cost": 4.4e-07,
-   "cache_read_input_token_cost_above_272k_tokens": 8.8e-07,
-   "output_cost_per_token": 2.2e-05,
-   "output_cost_per_token_above_272k_tokens": 3.3e-05
+   "input_cost_per_token": 5.5e-06,
+   "input_cost_per_token_above_272k_tokens": 1.1e-05,
+   "cache_creation_input_token_cost": 6.875e-06,
+   "cache_creation_input_token_cost_above_272k_tokens": 1.375e-05,
+   "cache_read_input_token_cost": 5.5e-07,
+   "cache_read_input_token_cost_above_272k_tokens": 1.1e-06,
+   "output_cost_per_token": 3.3e-05,
+   "output_cost_per_token_above_272k_tokens": 4.95e-05
   },
   "us.openai.gpt-daybreak-blue-6-luna": {
    "input_cost_per_token": 1.1e-07,
